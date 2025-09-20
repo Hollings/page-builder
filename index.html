@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chaotic Website Builder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1>Chaotic Website Builder</h1>
+      <div class="header-actions">
+        <button id="export-button">Export HTML</button>
+      </div>
+    </header>
+    <main class="app-main">
+      <aside class="controls-panel">
+        <section class="panel-section">
+          <h2>Upload Image</h2>
+          <input type="file" id="image-upload" accept="image/png, image/jpeg, image/gif" />
+        </section>
+        <section class="panel-section" id="selection-controls" hidden>
+          <h2>Selected Element</h2>
+          <label class="control-group">
+            <span>Rotation</span>
+            <input type="range" id="rotation-input" min="0" max="360" value="0" />
+          </label>
+          <label class="control-group">
+            <span>Hover Effect</span>
+            <select id="hover-effect">
+              <option value="none">None</option>
+              <option value="hover-rotate">Rotate</option>
+              <option value="hover-grow">Grow</option>
+              <option value="hover-rotate-grow">Rotate + Grow</option>
+            </select>
+          </label>
+          <label class="control-group">
+            <span>Animation Loop</span>
+            <select id="animation-loop">
+              <option value="none">None</option>
+              <option value="anim-breathe">Breathe</option>
+              <option value="anim-rotate">Rotate</option>
+              <option value="anim-pulse">Pulse</option>
+            </select>
+          </label>
+          <label class="control-group">
+            <span>Layer</span>
+            <div class="layer-buttons">
+              <button id="layer-up">Bring Forward</button>
+              <button id="layer-down">Send Backward</button>
+            </div>
+          </label>
+          <button id="delete-element" class="danger">Delete Element</button>
+        </section>
+      </aside>
+      <section class="canvas-container">
+        <div id="canvas" tabindex="0"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="export-dialog">
+    <form method="dialog">
+      <h2>Exported HTML</h2>
+      <textarea id="export-output" readonly></textarea>
+      <div class="dialog-actions">
+        <button value="close">Close</button>
+        <button type="button" id="download-export">Download</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="editor.js" defer></script>
+</body>
+</html>
